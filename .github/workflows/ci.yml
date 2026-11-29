@@ -77,3 +77,6 @@ jobs:
           path: trivy-report.json
           if-no-files-found: warn
           retention-days: 30
+           #  Push Docker image sur Docker Hub 
+      - name: Push Docker image 
+        run: docker push $DOCKER_IMAGE_NAME 
