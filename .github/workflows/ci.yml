@@ -16,6 +16,9 @@ jobs:
       # 1. Download the repository source code
       - name: Checkout repository
         uses: actions/checkout@v4
+      # Gitleaks security scan
+      - name: Run Gitleaks scan
+        uses: zricethezav/gitleaks-action@v2
 
       # 2. Set up Docker Buildx
       - name: Set up Docker Buildx
