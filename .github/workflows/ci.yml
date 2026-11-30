@@ -77,9 +77,6 @@ jobs:
           path: trivy-report.json
           if-no-files-found: warn
           retention-days: 30
-           #  Push Docker image sur Docker Hub 
-      - name: Push Docker image 
-        run: docker push $DOCKER_IMAGE_NAME 
             # Run SonarCloud scan
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@master
@@ -90,3 +87,7 @@ jobs:
           args: >
             -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
             -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
+           #  Push Docker image sur Docker Hub 
+      - name: Push Docker image 
+        run: docker push $DOCKER_IMAGE_NAME 
+
